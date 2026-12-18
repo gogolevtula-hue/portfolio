@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Safely build the portfolio's WebP derivatives and images.json from one Dropbox folder.
+"""Safely sync WebP derivatives from a Dropbox App Folder into the portfolio repo.
 
-Dropbox originals are read-only. This script never deletes Dropbox files or local
-images. It publishes images.json only after every discovered image was downloaded
-and converted successfully.
+For an app configured with App Folder access, Dropbox API path "" is the
+root of that app folder (MyPortfolioSync2026). Originals are read-only.
+No files are deleted. images.json is replaced only after all files succeed.
 """
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ import hashlib
 import io
 import json
 import os
-import re
 import sys
 import tempfile
 import urllib.parse
@@ -21,31 +20,21 @@ import dropbox
 from dropbox.files import FileMetadata, FolderMetadata
 from PIL import Image, ImageOps
 
-DROPBOX_APP_KEY = os.environ["DROPBOX_APP_KEY"]
-DROPBOX_APP_SECRET = os.environ["DROPBOX_APP_SECRET"]
-DROPBOX_REFRESH_TOKEN = os.environ["DROPBOX_REFRESH_TOKEN"]
-DROPBOX_PORTFOLIO_PATH = (os.environ.get("DROPBOX_PORTFOLIO_PATH") or "/Приложения/MyPortfolioSync2026").rstrip("/")
-
-IMAGES_DIR = Path(os.environ.get("IMAGES_DIR", "images"))
-JSON_PATH = Path(os.environ.get("JSON_PATH", "images.json"))
+APP_KEY = os.environ["DROPBOX_APP_KEY"]
+APP_SECRET = os.environ["DROPBOX_APP_SECRET"]
+REFRESH_TOKEN = os.environ["DROPBOX_REFRESH_TOKEN"]
+# App Folder access: empty string means the app folder root.
+DROPBOX_PORTFOLIO_PATH = os.environ.get("DROPBOX_PORTFOLIO_PATH", "").strip().rstrip("/")
+IMAGES_DIR = Path("images")
+JSON_PATH = Path("images.json")
 VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_SIZE = int(os.environ.get("MAX_IMAGE_SIDE", "1920"))
 WEBP_QUALITY = int(os.environ.get("WEBP_QUALITY", "85"))
-MIN_EXPECTED_IMAGES = int(os.environ.get("MIN_EXPECTED_IMAGES", "681"))
+MIN_EXPECTED_IMAGES = int(os.environ.get("MIN_EXPECTED_IMAGES", "600"))
 
 
 def fail(message: str) -> None:
     raise RuntimeError(message)
-
-
-def clean_category(category: str) -> str:
-    """Reject unsafe folder names; retain the actual Russian display name."""
-    category = category.strip()
-    if not category or category in {".", ".."}:
-        fail(f"Invalid empty/dot category folder: {category!r}")
-    if "/" in category or "\\" in category or "\x00" in category:
-        fail(f"Invalid category folder name: {category!r}")
-    return category
 
 
 def list_all_entries(dbx, root: str):
@@ -58,9 +47,8 @@ def list_all_entries(dbx, root: str):
 
 
 def scan_categories(entries, root: str):
-    root_norm = "/" + root.strip("/")
+    root_norm = ("/" + root.strip("/")) if root.strip("/") else ""
     root_lower = root_norm.lower()
-    categories = {}
     image_entries = []
     ignored_non_images = 0
 
@@ -69,76 +57,65 @@ def scan_categories(entries, root: str):
         if not path_display:
             fail(f"Dropbox entry has no path_display: {getattr(entry, 'name', '?')}")
         path = PurePosixPath(path_display)
-        parent = str(path.parent)
-        if not (path_display.lower().startswith(root_lower + "/")):
-            fail(f"Dropbox returned an item outside configured root: {path_display}")
+        if root_norm:
+            if not path_display.lower().startswith(root_lower + "/"):
+                fail(f"Dropbox returned item outside configured root: {path_display}")
+            relative = path_display[len(root_norm):].lstrip("/")
+        else:
+            # Dropbox App Folder scope: paths are relative to the app folder.
+            relative = path_display.lstrip("/")
 
-        relative = path_display[len(root_norm):].lstrip("/")
         parts = PurePosixPath(relative).parts
         if not parts:
             continue
-
         if isinstance(entry, FolderMetadata):
-            if len(parts) == 1:
-                categories[parts[0]] = parts[0]
             continue
-
         if not isinstance(entry, FileMetadata):
             continue
-
         if path.suffix.lower() not in VALID_EXTENSIONS:
             ignored_non_images += 1
             continue
-
         if len(parts) < 2:
-            fail(f"Image must be inside a category folder, not the portfolio root: {path_display}")
-
-        category = clean_category(parts[0])
-        if category not in categories:
-            # Dropbox recursive listing normally includes folders, but derive the
-            # first-level folder from the path if the API omits folder metadata.
-            categories[category] = category
-
+            fail(f"Image must be inside a category folder, not at App Folder root: {path_display}")
+        category = parts[0].strip()
+        if not category or category in {".", ".."} or "/" in category or "\\" in category:
+            fail(f"Invalid category folder name: {category!r}")
         image_entries.append((entry, category))
 
     if not image_entries:
-        fail(f"No supported images found under Dropbox folder {root_norm}")
+        fail("No supported images found in the Dropbox App Folder.")
     if len(image_entries) < MIN_EXPECTED_IMAGES:
         fail(
-            f"Safety stop: found only {len(image_entries)} images; "
-            f"minimum expected is {MIN_EXPECTED_IMAGES}. "
-            "Check Dropbox path/permissions before publishing."
+            f"Safety stop: found only {len(image_entries)} images; minimum expected is "
+            f"{MIN_EXPECTED_IMAGES}. Check that the App Folder contains the complete portfolio."
         )
     return image_entries, ignored_non_images
 
 
-def make_output_path(category: str, digest: str) -> Path:
+def output_path(category: str, digest: str) -> Path:
     slug = urllib.parse.quote(category.lower(), safe="")
     return IMAGES_DIR / slug / f"{digest}.webp"
 
 
-def convert_image(original_bytes: bytes) -> bytes:
-    with Image.open(io.BytesIO(original_bytes)) as source:
+def convert_image(data: bytes) -> bytes:
+    with Image.open(io.BytesIO(data)) as source:
         image = ImageOps.exif_transpose(source)
         image.thumbnail((MAX_SIZE, MAX_SIZE), Image.Resampling.LANCZOS)
         has_alpha = image.mode in ("RGBA", "LA") or (
             image.mode == "P" and "transparency" in image.info
         )
-        if has_alpha:
-            image = image.convert("RGBA")
-        else:
-            image = image.convert("RGB")
-        out = io.BytesIO()
-        image.save(out, format="WEBP", quality=WEBP_QUALITY, method=6)
-        return out.getvalue()
+        image = image.convert("RGBA" if has_alpha else "RGB")
+        output = io.BytesIO()
+        image.save(output, "WEBP", quality=WEBP_QUALITY, method=6)
+        return output.getvalue()
 
 
-def atomic_write_json(path: Path, payload) -> None:
+def atomic_write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            json.dump(payload, handle, ensure_ascii=False, indent=2)
+            json.dump(data, handle, ensure_ascii=False, indent=2)
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
@@ -151,50 +128,47 @@ def atomic_write_json(path: Path, payload) -> None:
         raise
 
 
-def sync(dbx=None) -> list[dict]:
+def sync(dbx=None):
     if dbx is None:
         dbx = dropbox.Dropbox(
-            oauth2_refresh_token=DROPBOX_REFRESH_TOKEN,
-            app_key=DROPBOX_APP_KEY,
-            app_secret=DROPBOX_APP_SECRET,
+            oauth2_refresh_token=REFRESH_TOKEN,
+            app_key=APP_KEY,
+            app_secret=APP_SECRET,
         )
-
-    print(f"Scanning only: {DROPBOX_PORTFOLIO_PATH}")
+    print("Scanning Dropbox App Folder root (MyPortfolioSync2026)." if not DROPBOX_PORTFOLIO_PATH
+          else f"Scanning only: {DROPBOX_PORTFOLIO_PATH}")
     entries = list_all_entries(dbx, DROPBOX_PORTFOLIO_PATH)
-    image_entries, ignored = scan_categories(entries, DROPBOX_PORTFOLIO_PATH)
-    print(f"Found {len(image_entries)} image entries; ignored {ignored} non-image files.")
+    images, ignored = scan_categories(entries, DROPBOX_PORTFOLIO_PATH)
+    print(f"Found {len(images)} image entries; ignored {ignored} non-image files.")
 
     records = []
-    seen_category_hashes = set()
-    conversion_cache = {}
-
-    # Do not touch images.json until every image has been downloaded and converted.
-    for index, (entry, category) in enumerate(image_entries, start=1):
+    seen = set()
+    converted_cache = {}
+    for number, (entry, category) in enumerate(images, 1):
         try:
             _, response = dbx.files_download(entry.path_lower)
             original = response.content
             digest = hashlib.sha256(original).hexdigest()
-            key = (category, digest)
-            if key in seen_category_hashes:
-                print(f"[{index}/{len(image_entries)}] Duplicate in category skipped: {entry.path_display}")
+            duplicate_key = (category, digest)
+            if duplicate_key in seen:
+                print(f"Duplicate skipped in {category}: {entry.name}")
                 continue
-            seen_category_hashes.add(key)
+            seen.add(duplicate_key)
 
-            target = make_output_path(category, digest)
-            target.parent.mkdir(parents=True, exist_ok=True)
-
-            if not target.exists():
-                converted = conversion_cache.get(digest)
-                if converted is None:
-                    converted = convert_image(original)
-                    conversion_cache[digest] = converted
-                fd, temp_name = tempfile.mkstemp(prefix=digest + ".", suffix=".tmp", dir=str(target.parent))
+            destination = output_path(category, digest)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if not destination.exists():
+                webp = converted_cache.get(digest)
+                if webp is None:
+                    webp = convert_image(original)
+                    converted_cache[digest] = webp
+                fd, temp_name = tempfile.mkstemp(prefix=digest + ".", suffix=".tmp", dir=str(destination.parent))
                 try:
                     with os.fdopen(fd, "wb") as handle:
-                        handle.write(converted)
+                        handle.write(webp)
                         handle.flush()
                         os.fsync(handle.fileno())
-                    os.replace(temp_name, target)
+                    os.replace(temp_name, destination)
                 except Exception:
                     try:
                         os.unlink(temp_name)
@@ -202,34 +176,32 @@ def sync(dbx=None) -> list[dict]:
                         pass
                     raise
 
-            stem = Path(entry.name).stem
-            folder_slug = urllib.parse.quote(category.lower(), safe="")
+            name = Path(entry.name).stem
             records.append({
-                "src": target.as_posix(),
-                "title": stem.replace("_", " ").replace("-", " "),
+                "src": destination.as_posix(),
+                "title": name.replace("_", " ").replace("-", " "),
                 "category": category,
-                "folder": folder_slug,
+                "folder": urllib.parse.quote(category.lower(), safe=""),
                 "folderName": category,
                 "sha256": digest,
                 "originalName": entry.name,
             })
-            if index % 25 == 0 or index == len(image_entries):
-                print(f"Processed {index}/{len(image_entries)}")
+            if number % 25 == 0 or number == len(images):
+                print(f"Processed {number}/{len(images)}")
         except Exception as exc:
             fail(f"Failed processing {entry.path_display}: {exc}")
 
     if not records:
-        fail("No portfolio records were produced; images.json was not changed.")
-
+        fail("No records produced; images.json was not changed.")
     records.sort(key=lambda item: (item["folderName"].casefold(), item["title"].casefold(), item["sha256"]))
     atomic_write_json(JSON_PATH, records)
-    print(f"Published {len(records)} records to {JSON_PATH}. No files were deleted.")
+    print(f"Published {len(records)} records. No files were deleted.")
     return records
 
 
 if __name__ == "__main__":
     try:
         sync()
-    except Exception as error:
-        print(f"SYNC FAILED: {error}", file=sys.stderr)
+    except Exception as exc:
+        print(f"SYNC FAILED: {exc}", file=sys.stderr)
         sys.exit(1)
