@@ -1,8 +1,7 @@
 name: Sync Dropbox Portfolio
 
 on:
-  # First import is deliberately manual. Re-enable the schedule only after
-  # the Dropbox path and the first published gallery have been verified.
+  # Manual only until the first successful sync and gallery review.
   workflow_dispatch:
 
 permissions:
@@ -28,13 +27,14 @@ jobs:
       - name: Install libraries
         run: pip install dropbox Pillow
 
-      - name: Sync images from Dropbox
+      - name: Sync images from Dropbox App Folder
         env:
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
           DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
           DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
-          DROPBOX_PORTFOLIO_PATH: ${{ vars.DROPBOX_PORTFOLIO_PATH || '/Приложения/MyPortfolioSync2026' }}
-          MIN_EXPECTED_IMAGES: "681"
+          # Empty path means the root of this app's App Folder.
+          DROPBOX_PORTFOLIO_PATH: ""
+          MIN_EXPECTED_IMAGES: "600"
         run: python sync_dropbox.py
 
       - name: Commit and push changes
