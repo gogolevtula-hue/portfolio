@@ -1,7 +1,8 @@
 name: Sync Dropbox Portfolio
 
 on:
-  # Manual only until the first successful sync and gallery review.
+  schedule:
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
