@@ -93,8 +93,9 @@ def scan_categories(entries, root: str):
 
 
 def output_path(category: str, digest: str) -> Path:
-    slug = urllib.parse.quote(category.lower(), safe="")
-    return IMAGES_DIR / slug / f"{digest}.webp"
+    # Keep physical filenames ASCII-only and flat. Category labels remain in
+    # images.json; this avoids URL-encoding mismatches on GitHub Pages.
+    return IMAGES_DIR / f"{digest}.webp"
 
 
 def convert_image(data: bytes) -> bytes:
