@@ -918,6 +918,15 @@
     "originalName": "Готический_образ_в_черном_кожаном_корсете_и_асимметричной_юбке.jpg"
   },
   {
+    "src": "images/14d35719555e42ac9f6a3ab4259e96e3157fc620418d348385633eee0f53edf1.webp",
+    "title": "Грация в чёрном",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "14d35719555e42ac9f6a3ab4259e96e3157fc620418d348385633eee0f53edf1",
+    "originalName": "Грация_в_чёрном.jpeg"
+  },
+  {
     "src": "images/7866833e2bb23d977783456b603148508a9abec9813d1cbd1a1c28bd7c914765.webp",
     "title": "Дерзкий ночной образ в оранжевом кожаном плаще и шортах у ретро автомобиля",
     "category": "Вечерние_и_Гламур",
@@ -2133,6 +2142,15 @@
     "originalName": "Alena_Уютное_украшение_новогодней_ёлки.png"
   },
   {
+    "src": "images/7eeed7788b1ab3823ab48a9093e37cc2840614ec627cad4d7502e56e4eec1551.webp",
+    "title": "В сиянии праздника",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "7eeed7788b1ab3823ab48a9093e37cc2840614ec627cad4d7502e56e4eec1551",
+    "originalName": "В_сиянии_праздника.jpeg"
+  },
+  {
     "src": "images/e41e0e02d39d62e1d03332c33e363a226597b634bce8aace1a2c30a378eefa74.webp",
     "title": "Вечерний зимний портрет в белой шубе в снегопад",
     "category": "Новый_год_и_Зима",
@@ -2635,6 +2653,15 @@
     "folderName": "Новый_год_и_Зима",
     "sha256": "f307c013ad9bde5993038aa285dc0d8303c8ded0dbe0a385849696e6f7ddbe84",
     "originalName": "Зимний_релакс_в_горячей_купели_в_белой_ушанке.jpg"
+  },
+  {
+    "src": "images/01f04af6aff4ccc4e64b790153c54a938e76de05673e4c371bbe2bcfc24311bf.webp",
+    "title": "Зимняя нежность",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "01f04af6aff4ccc4e64b790153c54a938e76de05673e4c371bbe2bcfc24311bf",
+    "originalName": "Зимняя_нежность.png"
   },
   {
     "src": "images/fdd7561cd788fe6bedd5ccde25b6532013a7c0291dabb96b5525786fb63d085d.webp",
@@ -5182,6 +5209,15 @@
     "folderName": "Путешествия_и_Города",
     "sha256": "32c8394147fdb676b7f50edb32f4d191be1491579d6037c1ca11e3a295a22326",
     "originalName": "Городской_портрет_в_кожаной_куртке_и_галстуке.jpg"
+  },
+  {
+    "src": "images/16594f6e0a2939de831b5cb792a5ec40e25a70a7a4fd9049fd96fa09656b983d.webp",
+    "title": "Зимняя дорога",
+    "category": "Путешествия_и_Города",
+    "folder": "%D0%BF%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D1%8F_%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0",
+    "folderName": "Путешествия_и_Города",
+    "sha256": "16594f6e0a2939de831b5cb792a5ec40e25a70a7a4fd9049fd96fa09656b983d",
+    "originalName": "Зимняя_дорога.jpeg"
   },
   {
     "src": "images/891f18aba5f632ecfb4fceb8ca10b47832249e5a9ca2f3555f0ea40339de91f5.webp",
