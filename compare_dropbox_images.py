@@ -53,7 +53,7 @@ def main():
         _,res=dbx.files_download(e.path_lower); data=res.content
         h=digest(data); p=phash(data); n=norm(e.name)
         exact=[x for x in index if x["sha256"]==h]
-        distances=sorted((imagehash.hex_to_hash(p)-imagehash.hex_to_hash(x["phash"]),x) for x in index)
+        distances=sorted(((imagehash.hex_to_hash(p)-imagehash.hex_to_hash(x["phash"]),x) for x in index),key=lambda item:item[0])
         close=[(d,x) for d,x in distances if d<=8]
         name_hits=[x for x in index if n and (n==x["norm"] or n in x["norm"] or x["norm"] in n)]
         if exact:
