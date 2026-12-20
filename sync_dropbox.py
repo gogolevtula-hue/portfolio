@@ -72,6 +72,10 @@ def scan_categories(entries, root: str):
         parts = PurePosixPath(relative).parts
         if not parts:
             continue
+        # Intake folders are private staging areas, never portfolio categories.
+        # Keep them out of images.json and out of published image derivatives.
+        if parts[0] in {"Входящие_новые_фото", "Входящие_новые_фото_сравнение"}:
+            continue
         if isinstance(entry, FolderMetadata):
             continue
         if not isinstance(entry, FileMetadata):

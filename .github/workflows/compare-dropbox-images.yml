@@ -1,0 +1,31 @@
+name: Compare Dropbox archive images
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout comparison branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install libraries
+        run: pip install dropbox Pillow ImageHash
+      - name: Compare review folder with Dropbox archive
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+        run: python compare_dropbox_images.py
+      - name: Upload comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dropbox-image-comparison
+          path: comparison-report/
+          if-no-files-found: error
+          retention-days: 14
