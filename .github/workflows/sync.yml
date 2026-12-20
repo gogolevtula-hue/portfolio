@@ -1,6 +1,12 @@
 name: Sync Dropbox Portfolio
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "sync_dropbox.py"
+      - ".github/workflows/sync.yml"
   schedule:
     - cron: '0 6 * * *'
   workflow_dispatch:
