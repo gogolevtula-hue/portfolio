@@ -28,6 +28,7 @@ REFRESH_TOKEN = os.environ["DROPBOX_REFRESH_TOKEN"]
 DROPBOX_PORTFOLIO_PATH = os.environ.get("DROPBOX_PORTFOLIO_PATH", "").strip().rstrip("/")
 IMAGES_DIR = Path("images")
 JSON_PATH = Path("images.json")
+VISUAL_REPORT_PATH = Path("visual_duplicate_candidates.json")
 VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_SIZE = int(os.environ.get("MAX_IMAGE_SIDE", "1920"))
 WEBP_QUALITY = int(os.environ.get("WEBP_QUALITY", "85"))
@@ -122,14 +123,15 @@ def perceptual_hash(data: bytes) -> str:
         return str(imagehash.phash(image, hash_size=8))
 
 
-def is_perceptual_duplicate(candidate_hash, prior_hashes):
-    """Compare pHash distance; threshold 4 is conservative to avoid false matches."""
+def find_visual_candidates(candidate_hash, prior_hashes):
+    """Return possible visual matches for review; never decides deletion."""
     candidate = imagehash.hex_to_hash(candidate_hash)
+    matches = []
     for prior_hash, prior_record in prior_hashes:
         distance = candidate - imagehash.hex_to_hash(prior_hash)
         if distance <= PHASH_MAX_DISTANCE:
-            return prior_record, distance
-    return None, None
+            matches.append((prior_record, distance))
+    return matches
 
 
 def atomic_write_json(path: Path, data) -> None:
@@ -168,6 +170,7 @@ def sync(dbx=None):
     # even if it is accidentally stored in more than one Dropbox category.
     seen = set()
     perceptual_seen = []
+    visual_candidates = []
     converted_cache = {}
     for number, (entry, category) in enumerate(images, 1):
         try:
@@ -180,13 +183,25 @@ def sync(dbx=None):
                 continue
 
             visual_hash = perceptual_hash(original)
-            match, distance = is_perceptual_duplicate(visual_hash, perceptual_seen)
-            if match is not None:
+            # Similarity is only a review signal. Different photos from one
+            # shoot can have close pHashes, so never drop them automatically.
+            matches = find_visual_candidates(visual_hash, perceptual_seen)
+            for match, distance in matches:
+                visual_candidates.append({
+                    "distance": int(distance),
+                    "candidate_original": entry.name,
+                    "candidate_category": category,
+                    "candidate_sha256": digest,
+                    "candidate_src": f"images/{digest}.webp",
+                    "matched_original": match.get("originalName", match.get("title", "")),
+                    "matched_category": match.get("folderName", ""),
+                    "matched_sha256": match.get("sha256", ""),
+                    "matched_src": match.get("src", ""),
+                })
                 print(
-                    f"Visual duplicate skipped (pHash distance {distance}): {entry.name} "
-                    f"matches {match.get('originalName', match.get('title', 'previous image'))}"
+                    f"Visual review candidate (pHash distance {distance}): {entry.name} "
+                    f"vs {match.get('originalName', match.get('title', 'previous image'))}; keeping both"
                 )
-                continue
 
             seen.add(duplicate_key)
             destination = output_path(category, digest)
@@ -231,7 +246,17 @@ def sync(dbx=None):
         fail("No records produced; images.json was not changed.")
     records.sort(key=lambda item: (item["folderName"].casefold(), item["title"].casefold(), item["sha256"]))
     atomic_write_json(JSON_PATH, records)
-    print(f"Published {len(records)} records after exact and perceptual deduplication. No files were deleted.")
+    visual_candidates.sort(key=lambda item: (item["distance"], item["candidate_original"].casefold()))
+    atomic_write_json(VISUAL_REPORT_PATH, {
+        "policy": "pHash is review-only; no image is removed based on visual similarity.",
+        "threshold": PHASH_MAX_DISTANCE,
+        "candidate_pair_count": len(visual_candidates),
+        "pairs": visual_candidates,
+    })
+    print(
+        f"Published {len(records)} records; skipped only exact SHA-256 duplicates. "
+        f"Found {len(visual_candidates)} visual review candidate pairs. No files were deleted."
+    )
     return records
 
 
