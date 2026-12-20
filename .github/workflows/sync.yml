@@ -26,7 +26,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install libraries
-        run: pip install dropbox Pillow
+        run: pip install dropbox Pillow ImageHash
 
       - name: Sync images from Dropbox App Folder
         env:
