@@ -19,6 +19,7 @@ from pathlib import Path, PurePosixPath
 import dropbox
 from dropbox.files import FileMetadata, FolderMetadata
 from PIL import Image, ImageOps
+import imagehash
 
 APP_KEY = os.environ["DROPBOX_APP_KEY"]
 APP_SECRET = os.environ["DROPBOX_APP_SECRET"]
@@ -30,6 +31,8 @@ JSON_PATH = Path("images.json")
 VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_SIZE = int(os.environ.get("MAX_IMAGE_SIDE", "1920"))
 WEBP_QUALITY = int(os.environ.get("WEBP_QUALITY", "85"))
+# Perceptual duplicate threshold: low values are deliberately conservative.
+PHASH_MAX_DISTANCE = int(os.environ.get("PHASH_MAX_DISTANCE", "4"))
 MIN_EXPECTED_IMAGES = int(os.environ.get("MIN_EXPECTED_IMAGES", "600"))
 
 
@@ -111,6 +114,24 @@ def convert_image(data: bytes) -> bytes:
         return output.getvalue()
 
 
+def perceptual_hash(data: bytes) -> str:
+    """Return a 64-bit pHash, stable across common JPG/PNG/WebP re-encodings."""
+    with Image.open(io.BytesIO(data)) as source:
+        image = ImageOps.exif_transpose(source).convert("RGB")
+        image.thumbnail((512, 512), Image.Resampling.LANCZOS)
+        return str(imagehash.phash(image, hash_size=8))
+
+
+def is_perceptual_duplicate(candidate_hash, prior_hashes):
+    """Compare pHash distance; threshold 4 is conservative to avoid false matches."""
+    candidate = imagehash.hex_to_hash(candidate_hash)
+    for prior_hash, prior_record in prior_hashes:
+        distance = candidate - imagehash.hex_to_hash(prior_hash)
+        if distance <= PHASH_MAX_DISTANCE:
+            return prior_record, distance
+    return None, None
+
+
 def atomic_write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
@@ -146,6 +167,7 @@ def sync(dbx=None):
     # Global content deduplication: the same original must appear only once,
     # even if it is accidentally stored in more than one Dropbox category.
     seen = set()
+    perceptual_seen = []
     converted_cache = {}
     for number, (entry, category) in enumerate(images, 1):
         try:
@@ -154,10 +176,19 @@ def sync(dbx=None):
             digest = hashlib.sha256(original).hexdigest()
             duplicate_key = digest
             if duplicate_key in seen:
-                print(f"Duplicate skipped globally (already listed in another category): {entry.name}")
+                print(f"Exact duplicate skipped (SHA-256): {entry.name}")
                 continue
-            seen.add(duplicate_key)
 
+            visual_hash = perceptual_hash(original)
+            match, distance = is_perceptual_duplicate(visual_hash, perceptual_seen)
+            if match is not None:
+                print(
+                    f"Visual duplicate skipped (pHash distance {distance}): {entry.name} "
+                    f"matches {match.get('originalName', match.get('title', 'previous image'))}"
+                )
+                continue
+
+            seen.add(duplicate_key)
             destination = output_path(category, digest)
             destination.parent.mkdir(parents=True, exist_ok=True)
             if not destination.exists():
@@ -187,8 +218,10 @@ def sync(dbx=None):
                 "folder": urllib.parse.quote(category.lower(), safe=""),
                 "folderName": category,
                 "sha256": digest,
+                "phash": visual_hash,
                 "originalName": entry.name,
             })
+            perceptual_seen.append((visual_hash, records[-1]))
             if number % 25 == 0 or number == len(images):
                 print(f"Processed {number}/{len(images)}")
         except Exception as exc:
@@ -198,7 +231,7 @@ def sync(dbx=None):
         fail("No records produced; images.json was not changed.")
     records.sort(key=lambda item: (item["folderName"].casefold(), item["title"].casefold(), item["sha256"]))
     atomic_write_json(JSON_PATH, records)
-    print(f"Published {len(records)} records. No files were deleted.")
+    print(f"Published {len(records)} records after exact and perceptual deduplication. No files were deleted.")
     return records
 
 
