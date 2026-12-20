@@ -143,6 +143,8 @@ def sync(dbx=None):
     print(f"Found {len(images)} image entries; ignored {ignored} non-image files.")
 
     records = []
+    # Global content deduplication: the same original must appear only once,
+    # even if it is accidentally stored in more than one Dropbox category.
     seen = set()
     converted_cache = {}
     for number, (entry, category) in enumerate(images, 1):
@@ -150,9 +152,9 @@ def sync(dbx=None):
             _, response = dbx.files_download(entry.path_lower)
             original = response.content
             digest = hashlib.sha256(original).hexdigest()
-            duplicate_key = (category, digest)
+            duplicate_key = digest
             if duplicate_key in seen:
-                print(f"Duplicate skipped in {category}: {entry.name}")
+                print(f"Duplicate skipped globally (already listed in another category): {entry.name}")
                 continue
             seen.add(duplicate_key)
 
