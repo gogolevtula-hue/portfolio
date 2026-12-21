@@ -1000,6 +1000,16 @@
     "originalName": "Гламурный_портрет_с_сияющим_чокером_со_стразами.jpg"
   },
   {
+    "src": "images/8c802837f99c1cff9de0db8327eea2a7c8dfbcf52d537f8589a42d935400f97a.webp",
+    "title": "Готический вечер — чёрное платье и бархатный интерьер",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "8c802837f99c1cff9de0db8327eea2a7c8dfbcf52d537f8589a42d935400f97a",
+    "phash": "fef6e41111606ccb",
+    "originalName": "Готический вечер — чёрное платье и бархатный интерьер.jpg"
+  },
+  {
     "src": "images/4702bf68d940ed32e810ae73975581f731b2657abc0ca40dd5d37b4c17c89337.webp",
     "title": "Готический образ в черном кожаном корсете и асимметричной юбке",
     "category": "Вечерние_и_Гламур",
@@ -1140,6 +1150,16 @@
     "originalName": "Красное_атласное_платье_в_лучах_солнца.jpg"
   },
   {
+    "src": "images/135dbcef16881696c4c12ae15e85a885be463a7a420475a447fa8fea7eb0ed66.webp",
+    "title": "Красный вечерний образ с огнями",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "135dbcef16881696c4c12ae15e85a885be463a7a420475a447fa8fea7eb0ed66",
+    "phash": "dccc2c32b36f9234",
+    "originalName": "Красный вечерний образ с огнями.jpg"
+  },
+  {
     "src": "images/daba3795bc03df91387253430ef1d284728a639c1f421a18ba31e49f9e3903a2.webp",
     "title": "Красный латексный костюм у неонового куба",
     "category": "Вечерние_и_Гламур",
@@ -1268,6 +1288,16 @@
     "sha256": "7925bb452cde060d181275b2ea12aea09ede873e56e45b84225ed0524840992a",
     "phash": "96d42633b26da26b",
     "originalName": "Праздничный_портрет_в_бордовом_кружеве_у_елки.png"
+  },
+  {
+    "src": "images/3641e83849318132c94f49a5514766d7e36f71efb18ab3d5112cda5ebcfe5503.webp",
+    "title": "Розовый подиум — две модели в корсетах",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "3641e83849318132c94f49a5514766d7e36f71efb18ab3d5112cda5ebcfe5503",
+    "phash": "c6a1b04f3b32b978",
+    "originalName": "Розовый подиум — две модели в корсетах.jpg"
   },
   {
     "src": "images/d5f77fd50f5980552801a0a905480c50983bf8041e1f20abb490a267123b51da.webp",
@@ -1468,6 +1498,16 @@
     "sha256": "2edc67e80e06c4ede1af7ceda5a5d8c6c9b305108f16ec7570ab729a96b2b089",
     "phash": "d880317f0f1b666e",
     "originalName": "Чувственный_вечерний_портрет_крупным_планом_в_полупрозрачных_черных_перчатках.png"
+  },
+  {
+    "src": "images/722522fb19a6faf99ba81e86e1ee8d506dbb1573addcacf26d28d6258841ca26.webp",
+    "title": "Чёрное кружево в зимнем саду",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "722522fb19a6faf99ba81e86e1ee8d506dbb1573addcacf26d28d6258841ca26",
+    "phash": "87ced0e5a2b36742",
+    "originalName": "Чёрное кружево в зимнем саду.jpg"
   },
   {
     "src": "images/ef4777f4c8bdbb4d6bca1d164374f1f9307b60982e78267588710148f003e5c1.webp",
@@ -2388,6 +2428,16 @@
     "sha256": "991120dcb60e9e04525aa323705e449dc7391f05921e8167ea4bb42717c5a2f2",
     "phash": "ac80df42a13f867b",
     "originalName": "Гламурный_образ_в_пышном_еловом_платье_с_ягодами.png"
+  },
+  {
+    "src": "images/1320720ec1e1de72d40adf1cf93c8da910e0ca216e00dc3389ed12f9a4898882.webp",
+    "title": "Женщина строит снежную крепость зимой",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "1320720ec1e1de72d40adf1cf93c8da910e0ca216e00dc3389ed12f9a4898882",
+    "phash": "dc7431b1e3eca41c",
+    "originalName": "Женщина строит снежную крепость зимой.jpg"
   },
   {
     "src": "images/46d8be819e4bc10ba489a8e1793e552a8d5fc0ad3d6e74622601f292e7013f26.webp",
@@ -3958,6 +4008,16 @@
     "sha256": "32371efd76dc577137bb5989d8325135ae7394c11454aaa60fb46b49850f74b9",
     "phash": "a59ecda48fe8825a",
     "originalName": "Эффектный_образ_в_коричневом_платье_с_открытой_спиной_и_тренче_у_осеннего_пруда.jpg"
+  },
+  {
+    "src": "images/b9c4291d9fd7d089e054cc3f458f8141f9c2395f3a464ae4dea1685e06014345.webp",
+    "title": "Вечер на цветочном диване — две героини",
+    "category": "Парные_и_Романтика",
+    "folder": "%D0%BF%D0%B0%D1%80%D0%BD%D1%8B%D0%B5_%D0%B8_%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0",
+    "folderName": "Парные_и_Романтика",
+    "sha256": "b9c4291d9fd7d089e054cc3f458f8141f9c2395f3a464ae4dea1685e06014345",
+    "phash": "c39e612d354a339d",
+    "originalName": "Вечер на цветочном диване — две героини.jpg"
   },
   {
     "src": "images/0b1a624f29a63de68fab464bd83701a9910c2606f3dafc465783ada5c46665f3.webp",
