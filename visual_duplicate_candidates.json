@@ -1,40 +1,6 @@
 {
   "policy": "pHash is review-only; no image is removed based on visual similarity.",
   "threshold": 4,
-  "candidate_pair_count": 3,
-  "pairs": [
-    {
-      "distance": 0,
-      "candidate_original": "Женщина в очках на пляже.png",
-      "candidate_category": "Природа_и_Животные",
-      "candidate_sha256": "f30ab212ed87424cc5bd2baefb349163ec6c3181d438b33bae2e3a90cbe1b671",
-      "candidate_src": "images/f30ab212ed87424cc5bd2baefb349163ec6c3181d438b33bae2e3a90cbe1b671.webp",
-      "matched_original": "Курортный_образ_среди_пальм_в_оливковом_топе.jpg",
-      "matched_category": "Природа_и_Животные",
-      "matched_sha256": "0d6a6a92aa00bcd12ef6dff34f8e9e4c2767077b3581b2865820d69e949b37b7",
-      "matched_src": "images/0d6a6a92aa00bcd12ef6dff34f8e9e4c2767077b3581b2865820d69e949b37b7.jpg"
-    },
-    {
-      "distance": 0,
-      "candidate_original": "Женщина в шляпе и платье.png",
-      "candidate_category": "Вечерние_и_Гламур",
-      "candidate_sha256": "7fca4f882b1cf4fb7b50cf16c4d5d2d2464e21d4dd607b3447697d16d9bc2127",
-      "candidate_src": "images/7fca4f882b1cf4fb7b50cf16c4d5d2d2464e21d4dd607b3447697d16d9bc2127.webp",
-      "matched_original": "Черно_белый_образ_в_платье_в_горошек_и_широкополой_шляпе.jpg",
-      "matched_category": "Вечерние_и_Гламур",
-      "matched_sha256": "50cfb048d9bb3d4775a60e12870f058f6adfca7a441a4ff411a576b0d04ed59f",
-      "matched_src": "images/50cfb048d9bb3d4775a60e12870f058f6adfca7a441a4ff411a576b0d04ed59f.jpg"
-    },
-    {
-      "distance": 0,
-      "candidate_original": "Женщина с книгой в окне.jpg",
-      "candidate_category": "Лайфстайл_и_Повседневность",
-      "candidate_sha256": "117f6a8a3baf1cd36309beacec5a60e3f2599cd26b0277eb7cc653132a3bdefc",
-      "candidate_src": "images/117f6a8a3baf1cd36309beacec5a60e3f2599cd26b0277eb7cc653132a3bdefc.webp",
-      "matched_original": "Уютный_вечер_в_кресле_с_книгой_и_бокалом_вина_у_панорамного_окна.jpg",
-      "matched_category": "Лайфстайл_и_Повседневность",
-      "matched_sha256": "a8590ec97060d5e8635e479dcf948cf460e5e44e4dd839fd80349bdcc3d87793",
-      "matched_src": "images/a8590ec97060d5e8635e479dcf948cf460e5e44e4dd839fd80349bdcc3d87793.jpg"
-    }
-  ]
+  "candidate_pair_count": 0,
+  "pairs": []
 }
