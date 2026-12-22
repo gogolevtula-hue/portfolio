@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Safely sync WebP derivatives from a Dropbox App Folder into the portfolio repo.
+"""Sync original PNG/JPEG files from Dropbox without conversion or compression.
 
-For an app configured with App Folder access, Dropbox API path "" is the
-root of that app folder (MyPortfolioSync2026). Originals are read-only.
-No files are deleted. images.json is replaced only after all files succeed.
+Original bytes are copied unchanged into the portfolio repository. No WebP
+files are generated. Existing generated WebP derivatives are removed only
+after a complete successful source scan and download.
 """
 from __future__ import annotations
 
@@ -29,9 +29,7 @@ DROPBOX_PORTFOLIO_PATH = os.environ.get("DROPBOX_PORTFOLIO_PATH", "").strip().rs
 IMAGES_DIR = Path("images")
 JSON_PATH = Path("images.json")
 VISUAL_REPORT_PATH = Path("visual_duplicate_candidates.json")
-VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
-MAX_SIZE = int(os.environ.get("MAX_IMAGE_SIDE", "1920"))
-WEBP_QUALITY = int(os.environ.get("WEBP_QUALITY", "85"))
+VALID_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 # Perceptual duplicate threshold: low values are deliberately conservative.
 PHASH_MAX_DISTANCE = int(os.environ.get("PHASH_MAX_DISTANCE", "4"))
 MIN_EXPECTED_IMAGES = int(os.environ.get("MIN_EXPECTED_IMAGES", "600"))
@@ -96,24 +94,14 @@ def scan_categories(entries, root: str):
     return image_entries, ignored_non_images
 
 
-def output_path(category: str, digest: str) -> Path:
-    # Keep physical filenames ASCII-only and flat. Category labels remain in
-    # images.json; this avoids URL-encoding mismatches on GitHub Pages.
-    return IMAGES_DIR / f"{digest}.webp"
-
-
-def convert_image(data: bytes) -> bytes:
-    with Image.open(io.BytesIO(data)) as source:
-        image = ImageOps.exif_transpose(source)
-        image.thumbnail((MAX_SIZE, MAX_SIZE), Image.Resampling.LANCZOS)
-        has_alpha = image.mode in ("RGBA", "LA") or (
-            image.mode == "P" and "transparency" in image.info
-        )
-        image = image.convert("RGBA" if has_alpha else "RGB")
-        output = io.BytesIO()
-        image.save(output, "WEBP", quality=WEBP_QUALITY, method=6)
-        return output.getvalue()
-
+def output_path(category: str, digest: str, extension: str) -> Path:
+    # Keep original PNG/JPEG bytes unchanged; category remains in images.json.
+    ext = extension.lower()
+    if ext == ".jpeg":
+        ext = ".jpg"
+    if ext not in {".jpg", ".png"}:
+        fail(f"Unsupported original image extension: {extension}")
+    return IMAGES_DIR / f"{digest}{ext}"
 
 def perceptual_hash(data: bytes) -> str:
     """Return a 64-bit pHash, stable across common JPG/PNG/WebP re-encodings."""
@@ -171,7 +159,6 @@ def sync(dbx=None):
     seen = set()
     perceptual_seen = []
     visual_candidates = []
-    converted_cache = {}
     for number, (entry, category) in enumerate(images, 1):
         try:
             _, response = dbx.files_download(entry.path_lower)
@@ -204,17 +191,13 @@ def sync(dbx=None):
                 )
 
             seen.add(duplicate_key)
-            destination = output_path(category, digest)
+            destination = output_path(category, digest, Path(entry.name).suffix)
             destination.parent.mkdir(parents=True, exist_ok=True)
             if not destination.exists():
-                webp = converted_cache.get(digest)
-                if webp is None:
-                    webp = convert_image(original)
-                    converted_cache[digest] = webp
                 fd, temp_name = tempfile.mkstemp(prefix=digest + ".", suffix=".tmp", dir=str(destination.parent))
                 try:
                     with os.fdopen(fd, "wb") as handle:
-                        handle.write(webp)
+                        handle.write(original)  # byte-for-byte original; no resize or recompression
                         handle.flush()
                         os.fsync(handle.fileno())
                     os.replace(temp_name, destination)
@@ -245,6 +228,13 @@ def sync(dbx=None):
     if not records:
         fail("No records produced; images.json was not changed.")
     records.sort(key=lambda item: (item["folderName"].casefold(), item["title"].casefold(), item["sha256"]))
+    # Remove legacy WebP derivatives only after every Dropbox original was
+    # downloaded successfully in this run.
+    removed_webp = 0
+    for old_webp in IMAGES_DIR.rglob("*.webp"):
+        old_webp.unlink()
+        removed_webp += 1
+
     atomic_write_json(JSON_PATH, records)
     visual_candidates.sort(key=lambda item: (item["distance"], item["candidate_original"].casefold()))
     atomic_write_json(VISUAL_REPORT_PATH, {
@@ -254,8 +244,9 @@ def sync(dbx=None):
         "pairs": visual_candidates,
     })
     print(
-        f"Published {len(records)} records; skipped only exact SHA-256 duplicates. "
-        f"Found {len(visual_candidates)} visual review candidate pairs. No files were deleted."
+        f"Published {len(records)} original PNG/JPEG records without recompression; "
+        f"removed {removed_webp} legacy WebP derivatives. "
+        f"Found {len(visual_candidates)} visual review candidate pairs."
     )
     return records
 
