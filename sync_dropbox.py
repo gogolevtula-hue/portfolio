@@ -70,6 +70,9 @@ def scan_categories(entries, root: str):
         parts = PurePosixPath(relative).parts
         if not parts:
             continue
+        # This is an intake-only Dropbox folder, never a public portfolio category.
+        if parts[0].casefold() == "входящие_новые_фото".casefold():
+            continue
         if isinstance(entry, FolderMetadata):
             continue
         if not isinstance(entry, FileMetadata):
