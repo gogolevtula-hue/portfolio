@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Sync original PNG/JPEG files from Dropbox without conversion or compression.
 
+Intake-only folders are excluded from public portfolio categories.
+
 Original bytes are copied unchanged into the portfolio repository. No WebP
 files are generated. Existing generated WebP derivatives are removed only
 after a complete successful source scan and download.
