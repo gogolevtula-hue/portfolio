@@ -218,6 +218,7 @@ def sync(dbx=None):
                 "sha256": digest,
                 "phash": visual_hash,
                 "originalName": entry.name,
+                "addedAt": entry.server_modified.isoformat(),
             })
             perceptual_seen.append((visual_hash, records[-1]))
             if number % 25 == 0 or number == len(images):
@@ -227,7 +228,10 @@ def sync(dbx=None):
 
     if not records:
         fail("No records produced; images.json was not changed.")
-    records.sort(key=lambda item: (item["folderName"].casefold(), item["title"].casefold(), item["sha256"]))
+    # Keep category tabs alphabetical, but show newest images first within each category.
+    records.sort(key=lambda item: item["folderName"].casefold())
+    records.sort(key=lambda item: item["addedAt"], reverse=True)
+    records.sort(key=lambda item: item["folderName"].casefold())
     # Remove legacy WebP derivatives only after every Dropbox original was
     # downloaded successfully in this run.
     removed_webp = 0
