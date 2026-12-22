@@ -627,6 +627,28 @@
     "addedAt": "2026-11-19T10:35:55"
   },
   {
+    "src": "images/c29c0c7b0a33fe60561848c69066de58ebfeaf95da08373b804bbf4b646ececa.png",
+    "title": "Гламурный портрет среди светящихся сфер",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "c29c0c7b0a33fe60561848c69066de58ebfeaf95da08373b804bbf4b646ececa",
+    "phash": "fccc0bf445c36615",
+    "originalName": "Гламурный портрет среди светящихся сфер.png",
+    "addedAt": "2026-12-22T14:16:39"
+  },
+  {
+    "src": "images/7fca4f882b1cf4fb7b50cf16c4d5d2d2464e21d4dd607b3447697d16d9bc2127.png",
+    "title": "Женщина в шляпе и платье",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "7fca4f882b1cf4fb7b50cf16c4d5d2d2464e21d4dd607b3447697d16d9bc2127",
+    "phash": "e596cd6592635c92",
+    "originalName": "Женщина в шляпе и платье.png",
+    "addedAt": "2026-12-22T14:16:39"
+  },
+  {
     "src": "images/8c802837f99c1cff9de0db8327eea2a7c8dfbcf52d537f8589a42d935400f97a.jpg",
     "title": "Готический вечер — чёрное платье и бархатный интерьер",
     "category": "Вечерние_и_Гламур",
@@ -1848,6 +1870,28 @@
     "addedAt": "2026-12-18T10:31:12"
   },
   {
+    "src": "images/117f6a8a3baf1cd36309beacec5a60e3f2599cd26b0277eb7cc653132a3bdefc.jpg",
+    "title": "Женщина с книгой в окне",
+    "category": "Лайфстайл_и_Повседневность",
+    "folder": "%D0%BB%D0%B0%D0%B9%D1%84%D1%81%D1%82%D0%B0%D0%B9%D0%BB_%D0%B8_%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C",
+    "folderName": "Лайфстайл_и_Повседневность",
+    "sha256": "117f6a8a3baf1cd36309beacec5a60e3f2599cd26b0277eb7cc653132a3bdefc",
+    "phash": "893951d25ba5adc6",
+    "originalName": "Женщина с книгой в окне.jpg",
+    "addedAt": "2026-12-22T14:16:40"
+  },
+  {
+    "src": "images/194acb92e4b2b475dc3ab12ee04c62a70315f15dc1369feef32ab6ef6569f805.png",
+    "title": "Стильный вечерний портрет на диване",
+    "category": "Лайфстайл_и_Повседневность",
+    "folder": "%D0%BB%D0%B0%D0%B9%D1%84%D1%81%D1%82%D0%B0%D0%B9%D0%BB_%D0%B8_%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C",
+    "folderName": "Лайфстайл_и_Повседневность",
+    "sha256": "194acb92e4b2b475dc3ab12ee04c62a70315f15dc1369feef32ab6ef6569f805",
+    "phash": "c58d7b302cb5f06a",
+    "originalName": "Стильный вечерний портрет на диване.png",
+    "addedAt": "2026-12-22T14:16:38"
+  },
+  {
     "src": "images/ace1844f37bf2217b63bbad91c9879c2e257d44986dd47a02f54a3af8cd07d03.png",
     "title": "Праздничный образ с серебряными шарами",
     "category": "Лайфстайл_и_Повседневность",
@@ -2462,6 +2506,28 @@
     "phash": "c6866df9c1cc74a1",
     "originalName": "Вечерняя_прогулка_у_озера_на_закате_в_кремовом_костюме_с_юбкой_и_высоких_сапогах.jpg",
     "addedAt": "2026-11-19T10:36:28"
+  },
+  {
+    "src": "images/4e60fc60e2da9e4283f3239e968c9468c12c6836f575bed6faf1902bacb970fb.png",
+    "title": "Зимний чай на рождественском рынке",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "4e60fc60e2da9e4283f3239e968c9468c12c6836f575bed6faf1902bacb970fb",
+    "phash": "e4920db3d471d9ac",
+    "originalName": "Зимний чай на рождественском рынке.png",
+    "addedAt": "2026-12-22T14:16:37"
+  },
+  {
+    "src": "images/c4fd70ac07057494a659f3fb8bcd33e26b584e207404575da50c48bd955600d6.png",
+    "title": "Роскошный зимний вечер с подарками",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "c4fd70ac07057494a659f3fb8bcd33e26b584e207404575da50c48bd955600d6",
+    "phash": "840a7ee137a76978",
+    "originalName": "Роскошный зимний вечер с подарками.png",
+    "addedAt": "2026-12-22T14:16:37"
   },
   {
     "src": "images/75b5ae5f9c3be8449837897293d1492474891508f56fe1c4461d062ff44fea06.png",
@@ -5775,6 +5841,17 @@
     "addedAt": "2026-11-19T10:37:20"
   },
   {
+    "src": "images/d4132413a88666a309176e3bafd8f759450d6076bc4c3420523bbbded1433739.png",
+    "title": "Праздничный торт при свечах",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "d4132413a88666a309176e3bafd8f759450d6076bc4c3420523bbbded1433739",
+    "phash": "95487fb3641d2d45",
+    "originalName": "Праздничный торт при свечах.png",
+    "addedAt": "2026-12-22T14:16:38"
+  },
+  {
     "src": "images/cd9d0c85c594f28b88798988fc30bff384d0435b57933a81fabe1d5a39990c9b.png",
     "title": "С Днём Государственного Флага России 1",
     "category": "Праздники_и_Поздравления",
@@ -5828,6 +5905,17 @@
     "phash": "9940378663bde659",
     "originalName": "Новогоднее_поздравление_в_красном_образе.jpg",
     "addedAt": "2026-12-20T12:48:37"
+  },
+  {
+    "src": "images/f30ab212ed87424cc5bd2baefb349163ec6c3181d438b33bae2e3a90cbe1b671.png",
+    "title": "Женщина в очках на пляже",
+    "category": "Природа_и_Животные",
+    "folder": "%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%B0_%D0%B8_%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D0%B5",
+    "folderName": "Природа_и_Животные",
+    "sha256": "f30ab212ed87424cc5bd2baefb349163ec6c3181d438b33bae2e3a90cbe1b671",
+    "phash": "e1d686205ada3eda",
+    "originalName": "Женщина в очках на пляже.png",
+    "addedAt": "2026-12-22T14:16:40"
   },
   {
     "src": "images/1e121b452bdc9917b74c245f5568888f174c64525e4f902474852bca74a8eda1.png",
@@ -6323,6 +6411,17 @@
     "phash": "e51ad8e512f2e3c4",
     "originalName": "Alena_Зимний_образ_на_рождественском_рынке.jpeg",
     "addedAt": "2026-12-18T10:37:36"
+  },
+  {
+    "src": "images/0fef751db1a25266af6ce790744f95457c75a8494eb1f1b6e74813a202cca1b9.png",
+    "title": "Теннисный портрет у сетки",
+    "category": "Спорт_и_Милитари",
+    "folder": "%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%D1%80%D0%B8",
+    "folderName": "Спорт_и_Милитари",
+    "sha256": "0fef751db1a25266af6ce790744f95457c75a8494eb1f1b6e74813a202cca1b9",
+    "phash": "ad969eb2a6c9862c",
+    "originalName": "Теннисный портрет у сетки.png",
+    "addedAt": "2026-12-22T14:16:36"
   },
   {
     "src": "images/8b1bf0268b14805f472934b02022c2b692fd6356050612b19ea58d32073d15a5.png",
