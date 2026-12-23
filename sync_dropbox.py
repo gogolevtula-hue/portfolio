@@ -73,9 +73,11 @@ def scan_categories(entries, root: str):
         if not parts:
             continue
         # Intake folders are private staging areas and must never enter the public catalogue.
-        top_folder = parts[0].casefold().replace("_", " ").replace("-", " ")
-        top_folder = " ".join(top_folder.split())
-        if top_folder.startswith("входящие") and ("фото" in top_folder or "изображ" in top_folder):
+        def is_intake_folder(part: str) -> bool:
+            normalized = " ".join(part.casefold().replace("_", " ").replace("-", " ").split())
+            return normalized.startswith("входящие") and ("фото" in normalized or "изображ" in normalized)
+
+        if any(is_intake_folder(part) for part in parts):
             continue
         if isinstance(entry, FolderMetadata):
             continue
