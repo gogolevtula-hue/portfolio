@@ -821,6 +821,18 @@
       applyTheme(isDark ? 'light' : 'dark');
     }
 
+    function isPrivateIntakeItem(item) {
+      const values = [item.folderName, item.category, item.folder];
+      return values.some(value => {
+        if (!value) return false;
+        let normalized = String(value).toLowerCase();
+        try { normalized = decodeURIComponent(normalized); } catch (_) {}
+        normalized = normalized.replace(/[_-]+/g, ' ').replace(/\\s+/g, ' ').trim();
+        return normalized.startsWith('входящие') &&
+          (normalized.includes('фото') || normalized.includes('изображ'));
+      });
+    }
+
     function applyFilter() {
       currentFilteredItems = allItems.filter(item => {
         if (!activeTab) return true;
@@ -1087,7 +1099,8 @@
       fetch('images.json?t=' + Date.now())
         .then(res => res.json())
         .then(data => {
-          allItems = data;
+          // Never expose private intake/staging folders, even if an old catalogue contains them.
+          allItems = data.filter(item => !isPrivateIntakeItem(item));
           const tabsContainer = document.getElementById('unified-tabs');
           tabsContainer.innerHTML = '';
 
