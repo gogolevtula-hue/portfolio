@@ -1,5 +1,16 @@
 [
   {
+    "src": "images/4b192e9624de2c61e1ddfc2489ec25f3d2f572a0bdbc1c8c6b2d0d84e87d5c14.png",
+    "title": "Зимний спа вечер с шампанским",
+    "category": "Будуар_и_Релакс",
+    "folder": "%D0%B1%D1%83%D0%B4%D1%83%D0%B0%D1%80_%D0%B8_%D1%80%D0%B5%D0%BB%D0%B0%D0%BA%D1%81",
+    "folderName": "Будуар_и_Релакс",
+    "sha256": "4b192e9624de2c61e1ddfc2489ec25f3d2f572a0bdbc1c8c6b2d0d84e87d5c14",
+    "phash": "fe077e139068d543",
+    "originalName": "Зимний спа-вечер с шампанским.png",
+    "addedAt": "2026-12-23T14:45:30"
+  },
+  {
     "src": "images/3e09f96f4a187a17730e28d07bb0860908c864b3234a8d8884e202b3d2070c9b.png",
     "title": "Портрет в чёрных кружевных перчатках",
     "category": "Будуар_и_Релакс",
@@ -625,6 +636,17 @@
     "phash": "e78ececc3139d281",
     "originalName": "Дерзкий_будуарный_образ_в_черном_кружевном_боди_и_перчатках.jpg",
     "addedAt": "2026-11-19T10:35:55"
+  },
+  {
+    "src": "images/0fc90b7a60344470d841298de3bf3a8153967e833edfb63ac6a70a0d0630e1ff.png",
+    "title": "Гламурный портрет в красном и жемчуге",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "0fc90b7a60344470d841298de3bf3a8153967e833edfb63ac6a70a0d0630e1ff",
+    "phash": "d1c21be5061fef12",
+    "originalName": "Гламурный портрет в красном и жемчуге.png",
+    "addedAt": "2026-12-23T14:45:29"
   },
   {
     "src": "images/c29c0c7b0a33fe60561848c69066de58ebfeaf95da08373b804bbf4b646ececa.png",
@@ -2484,6 +2506,50 @@
     "phash": "c6866df9c1cc74a1",
     "originalName": "Вечерняя_прогулка_у_озера_на_закате_в_кремовом_костюме_с_юбкой_и_высоких_сапогах.jpg",
     "addedAt": "2026-11-19T10:36:28"
+  },
+  {
+    "src": "images/3e85b1f32a6b49f3d3fb10ae37d469e7e811831658aa8da3b48c47119dd43ea8.png",
+    "title": "Роскошный рождественский портрет у ёлки",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "3e85b1f32a6b49f3d3fb10ae37d469e7e811831658aa8da3b48c47119dd43ea8",
+    "phash": "ccccdd6333669078",
+    "originalName": "Роскошный рождественский портрет у ёлки.png",
+    "addedAt": "2026-12-23T14:45:34"
+  },
+  {
+    "src": "images/e8d338c413b795186c6df8f34f4311882f8a120d37f305fda17adc87e923d853.png",
+    "title": "Зимний портрет в багряной шубе",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "e8d338c413b795186c6df8f34f4311882f8a120d37f305fda17adc87e923d853",
+    "phash": "aacd8f26253ab45a",
+    "originalName": "Зимний портрет в багряной шубе.png",
+    "addedAt": "2026-12-23T14:45:32"
+  },
+  {
+    "src": "images/acdf579cf733380dd23d95edcc9c5cbc24eb9489c30916998431e92380d0e584.png",
+    "title": "Тёплое новогоднее объятие при свечах",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "acdf579cf733380dd23d95edcc9c5cbc24eb9489c30916998431e92380d0e584",
+    "phash": "81973cd4155ee85b",
+    "originalName": "Тёплое новогоднее объятие при свечах.png",
+    "addedAt": "2026-12-23T14:45:31"
+  },
+  {
+    "src": "images/7151946fc607b79bebd56f6b20ecf93f00cb1e159d1a98dcb1d4b6e6ae6f67b2.png",
+    "title": "Зимний портрет в белом меху и жемчуге",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "7151946fc607b79bebd56f6b20ecf93f00cb1e159d1a98dcb1d4b6e6ae6f67b2",
+    "phash": "d6460fff7c602069",
+    "originalName": "Зимний портрет в белом меху и жемчуге.png",
+    "addedAt": "2026-12-23T14:45:31"
   },
   {
     "src": "images/3db0d264504becf826f14098ab2a3f754ff5b9c0aa59b3d90b59ec5e97ec2fcf.png",
@@ -5841,6 +5907,50 @@
     "addedAt": "2026-11-19T10:37:20"
   },
   {
+    "src": "images/20ba158c6b0274170b3498535726394c79056f3483fdcc40e177873b7a21055b.png",
+    "title": "Гламурный тост в золотом сиянии",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "20ba158c6b0274170b3498535726394c79056f3483fdcc40e177873b7a21055b",
+    "phash": "866b999e2d995385",
+    "originalName": "Гламурный тост в золотом сиянии.png",
+    "addedAt": "2026-12-23T14:45:33"
+  },
+  {
+    "src": "images/12ee7909babfb42bcab7f6c51a3624b5ea598709a72dbaa341b72e899399fedd.png",
+    "title": "Розовый торт и праздничное сияние",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "12ee7909babfb42bcab7f6c51a3624b5ea598709a72dbaa341b72e899399fedd",
+    "phash": "9d4f4f3ca028f11d",
+    "originalName": "Розовый торт и праздничное сияние.png",
+    "addedAt": "2026-12-23T14:45:32"
+  },
+  {
+    "src": "images/3257c5678883d714e3e8e6f6845940e843ef7e8d1f5fd0cc24a5c02b8984cd9d.png",
+    "title": "Праздничный портрет с роскошным тортом",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "3257c5678883d714e3e8e6f6845940e843ef7e8d1f5fd0cc24a5c02b8984cd9d",
+    "phash": "8e49cb067c36d83d",
+    "originalName": "Праздничный портрет с роскошным тортом.png",
+    "addedAt": "2026-12-23T14:45:31"
+  },
+  {
+    "src": "images/a250bedf332f6ae9a74e7a2bf873c2b7f4ef2b582f346f20cbc40eec350b0097.png",
+    "title": "Элегантный день рождения с тортом и свечами",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "a250bedf332f6ae9a74e7a2bf873c2b7f4ef2b582f346f20cbc40eec350b0097",
+    "phash": "dc6e3ec09a3d403e",
+    "originalName": "Элегантный день рождения с тортом и свечами.png",
+    "addedAt": "2026-12-23T14:45:30"
+  },
+  {
     "src": "images/d4132413a88666a309176e3bafd8f759450d6076bc4c3420523bbbded1433739.png",
     "title": "Праздничный торт при свечах",
     "category": "Праздники_и_Поздравления",
@@ -6532,6 +6642,17 @@
     "phash": "8c913177b1b15aba",
     "originalName": "Утренняя_пробежка_в_парке.jpg",
     "addedAt": "2026-11-19T10:38:15"
+  },
+  {
+    "src": "images/2536531e3786ceecedbd279489358cadfc924262892d0792eb19a3022f69daa7.png",
+    "title": "Зимняя лунная сказка на качелях",
+    "category": "Фэнтези_и_Образы",
+    "folder": "%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8_%D0%B8_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D1%8B",
+    "folderName": "Фэнтези_и_Образы",
+    "sha256": "2536531e3786ceecedbd279489358cadfc924262892d0792eb19a3022f69daa7",
+    "phash": "8617b990ed4d4e69",
+    "originalName": "Зимняя лунная сказка на качелях.png",
+    "addedAt": "2026-12-23T14:45:33"
   },
   {
     "src": "images/59017b6c27a02c48e2b0e28cd444f9c2b8abd962af61de961fda8eab6c6e7609.png",
