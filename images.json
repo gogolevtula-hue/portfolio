@@ -2508,6 +2508,50 @@
     "addedAt": "2026-11-19T10:36:28"
   },
   {
+    "src": "images/29d4bfaee6e8c1139225903fc5ad5994772f46380eb9a4777c4bcf0dd6c5d3dc.png",
+    "title": "Тёплый гламурный портрет у пьедестала",
+    "category": "Мода_и_Стиль",
+    "folder": "%D0%BC%D0%BE%D0%B4%D0%B0_%D0%B8_%D1%81%D1%82%D0%B8%D0%BB%D1%8C",
+    "folderName": "Мода_и_Стиль",
+    "sha256": "29d4bfaee6e8c1139225903fc5ad5994772f46380eb9a4777c4bcf0dd6c5d3dc",
+    "phash": "aef9862e5a441967",
+    "originalName": "Тёплый гламурный портрет у пьедестала.png",
+    "addedAt": "2026-12-27T15:14:29"
+  },
+  {
+    "src": "images/065ecc305c0a402f6be37e955dd54e0be5dd6c10bc11dce5acf9651b01a45145.png",
+    "title": "Гламурный зимний портрет в снегу",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "065ecc305c0a402f6be37e955dd54e0be5dd6c10bc11dce5acf9651b01a45145",
+    "phash": "c20bc99e3f2dc370",
+    "originalName": "Гламурный зимний портрет в снегу.png",
+    "addedAt": "2026-12-27T15:14:30"
+  },
+  {
+    "src": "images/4a94e68e5fc5eea63ae2e8b918c6da5daf2bdfcc74c89860381d64a300ce865a.png",
+    "title": "Поцелуй под красной шапкой Бабы Морозы",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "4a94e68e5fc5eea63ae2e8b918c6da5daf2bdfcc74c89860381d64a300ce865a",
+    "phash": "900e6f7867e5c5d0",
+    "originalName": "Поцелуй под красной шапкой Бабы Морозы.png",
+    "addedAt": "2026-12-27T15:14:30"
+  },
+  {
+    "src": "images/163598b9a2c9a44016ee179fe2f693ee11769710cd851bed6356c3736f6cf806.png",
+    "title": "Праздничная элегантность у ёлки",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "163598b9a2c9a44016ee179fe2f693ee11769710cd851bed6356c3736f6cf806",
+    "phash": "8d32724e39e18d76",
+    "originalName": "Праздничная элегантность у ёлки.png",
+    "addedAt": "2026-12-27T15:14:30"
+  },
+  {
     "src": "images/c533ac9d10ddf060d50237b37092e180f27a89bca8d747f9fd9aca2a0ef06825.png",
     "title": "Девушка у рождественского почтового ящика",
     "category": "Новый_год_и_Зима",
