@@ -2417,7 +2417,7 @@
     "sha256": "29d4bfaee6e8c1139225903fc5ad5994772f46380eb9a4777c4bcf0dd6c5d3dc",
     "phash": "aef9862e5a441967",
     "originalName": "Тёплый гламурный портрет у пьедестала.png",
-    "addedAt": "2026-12-27T15:14:29"
+    "addedAt": "2026-12-28T09:04:36"
   },
   {
     "src": "images/162fc36c975d8ebb23c158178b8a3f9585124395bc9fa72d1b720a989095a90d.jpg",
@@ -6039,6 +6039,17 @@
     "addedAt": "2026-11-19T10:37:20"
   },
   {
+    "src": "images/cd9d0c85c594f28b88798988fc30bff384d0435b57933a81fabe1d5a39990c9b.png",
+    "title": "С Днём Государственного Флага России",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "cd9d0c85c594f28b88798988fc30bff384d0435b57933a81fabe1d5a39990c9b",
+    "phash": "c8ff80957cd2c64c",
+    "originalName": "С Днём Государственного Флага России.png",
+    "addedAt": "2026-12-28T09:04:37"
+  },
+  {
     "src": "images/20ba158c6b0274170b3498535726394c79056f3483fdcc40e177873b7a21055b.png",
     "title": "Гламурный тост в золотом сиянии",
     "category": "Праздники_и_Поздравления",
@@ -6631,6 +6642,17 @@
     "phash": "e51ad8e512f2e3c4",
     "originalName": "Alena_Зимний_образ_на_рождественском_рынке.jpeg",
     "addedAt": "2026-12-18T10:37:36"
+  },
+  {
+    "src": "images/8982495941e3784361b7ef10926ab91a895055b7ff4616f795ac8e3d43d3a1f1.png",
+    "title": "Блондинка у лесного водоёма",
+    "category": "Спорт_и_Милитари",
+    "folder": "%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%D1%80%D0%B8",
+    "folderName": "Спорт_и_Милитари",
+    "sha256": "8982495941e3784361b7ef10926ab91a895055b7ff4616f795ac8e3d43d3a1f1",
+    "phash": "8e416586b69c6f3c",
+    "originalName": "Блондинка у лесного водоёма.png",
+    "addedAt": "2026-12-28T09:04:36"
   },
   {
     "src": "images/0fef751db1a25266af6ce790744f95457c75a8494eb1f1b6e74813a202cca1b9.png",
