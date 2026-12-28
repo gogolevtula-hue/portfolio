@@ -237,10 +237,17 @@ def sync(dbx=None):
 
     if not records:
         fail("No records produced; images.json was not changed.")
-    # Keep category tabs alphabetical, but show newest images first within each category.
+    # Keep category tabs alphabetical and newest images first within each category.
+    # The selected cover image for Fashion & Style stays first regardless of its original date.
     records.sort(key=lambda item: item["folderName"].casefold())
     records.sort(key=lambda item: item["addedAt"], reverse=True)
-    records.sort(key=lambda item: item["folderName"].casefold())
+    featured_images = {
+        "Мода_и_Стиль": "Тёплый гламурный портрет у пьедестала.png",
+    }
+    records.sort(key=lambda item: (
+        item["folderName"].casefold(),
+        item.get("originalName") != featured_images.get(item["folderName"]),
+    ))
     # Remove legacy WebP derivatives only after every Dropbox original was
     # downloaded successfully in this run.
     removed_webp = 0
