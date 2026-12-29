@@ -1826,6 +1826,17 @@
     "addedAt": "2026-12-18T10:31:12"
   },
   {
+    "src": "images/0df726be29135a2e2cbbfecb1bd1782b136a27aad062b81a9fffe12e7195ff80.png",
+    "title": "Золотой час на балконе",
+    "category": "Лайфстайл_и_Повседневность",
+    "folder": "%D0%BB%D0%B0%D0%B9%D1%84%D1%81%D1%82%D0%B0%D0%B9%D0%BB_%D0%B8_%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C",
+    "folderName": "Лайфстайл_и_Повседневность",
+    "sha256": "0df726be29135a2e2cbbfecb1bd1782b136a27aad062b81a9fffe12e7195ff80",
+    "phash": "b2c7a2c8a1649fb6",
+    "originalName": "Золотой час на балконе.png",
+    "addedAt": "2026-12-29T12:36:32"
+  },
+  {
     "src": "images/194acb92e4b2b475dc3ab12ee04c62a70315f15dc1369feef32ab6ef6569f805.png",
     "title": "Стильный вечерний портрет на диване",
     "category": "Лайфстайл_и_Повседневность",
@@ -2550,6 +2561,28 @@
     "phash": "93b51d4a49676726",
     "originalName": "Модный_показ_в_черном_кожаном_комбинезоне_и_сером_жакете.jpg",
     "addedAt": "2026-12-28T07:52:57"
+  },
+  {
+    "src": "images/8e7aba764a5c522f2224925d96e2f18d393b664c5a84baec4e27d6317ef01109.png",
+    "title": "Зимнее волшебство новогоднего желания",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "8e7aba764a5c522f2224925d96e2f18d393b664c5a84baec4e27d6317ef01109",
+    "phash": "ec062b7dd5786065",
+    "originalName": "Зимнее волшебство новогоднего желания.png",
+    "addedAt": "2026-12-29T12:36:33"
+  },
+  {
+    "src": "images/c995f25cf7d32ef80de06ec3fa55cae8855c48b4519b43ac7fa7888922c67f93.png",
+    "title": "Сладкий рождественский подарок",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "c995f25cf7d32ef80de06ec3fa55cae8855c48b4519b43ac7fa7888922c67f93",
+    "phash": "c9463bbe415fcc42",
+    "originalName": "Сладкий рождественский подарок.png",
+    "addedAt": "2026-12-29T12:36:32"
   },
   {
     "src": "images/065ecc305c0a402f6be37e955dd54e0be5dd6c10bc11dce5acf9651b01a45145.png",
