@@ -638,6 +638,50 @@
     "addedAt": "2026-11-19T10:35:55"
   },
   {
+    "src": "images/ff157ba50be8e9f4d30cd3c60fa6f2de0e9d33d89085fd5f1dbc9273cf2df188.png",
+    "title": "Гламурный рождественский портрет с козлёнком",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "ff157ba50be8e9f4d30cd3c60fa6f2de0e9d33d89085fd5f1dbc9273cf2df188",
+    "phash": "940d7c385f87e1a3",
+    "originalName": "Гламурный рождественский портрет с козлёнком.png",
+    "addedAt": "2027-01-01T06:50:41"
+  },
+  {
+    "src": "images/97b1d16ab5d100bfa43fdca0c57dfd854a7a7464520e0bee8c8af6ec092ff25c.png",
+    "title": "Элегантный рождественский вечер у ёлки",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "97b1d16ab5d100bfa43fdca0c57dfd854a7a7464520e0bee8c8af6ec092ff25c",
+    "phash": "d7366a8935c2167c",
+    "originalName": "Элегантный рождественский вечер у ёлки.png",
+    "addedAt": "2027-01-01T06:50:38"
+  },
+  {
+    "src": "images/82891b5645e43138c011166ff7085c4531a899788b8213487b54cc980a09b9af.png",
+    "title": "Роскошный рождественский вечер у камина",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "82891b5645e43138c011166ff7085c4531a899788b8213487b54cc980a09b9af",
+    "phash": "c1a73b68a209f8f6",
+    "originalName": "Роскошный рождественский вечер у камина.png",
+    "addedAt": "2027-01-01T06:50:37"
+  },
+  {
+    "src": "images/57299262ddda48b31365bb990a19985af12a307b66a4b1b95c417042b86e5ffe.png",
+    "title": "Гламурный портрет в алом снегу",
+    "category": "Вечерние_и_Гламур",
+    "folder": "%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B3%D0%BB%D0%B0%D0%BC%D1%83%D1%80",
+    "folderName": "Вечерние_и_Гламур",
+    "sha256": "57299262ddda48b31365bb990a19985af12a307b66a4b1b95c417042b86e5ffe",
+    "phash": "995a266529d66766",
+    "originalName": "Гламурный портрет в алом снегу.png",
+    "addedAt": "2027-01-01T06:50:36"
+  },
+  {
     "src": "images/0fc90b7a60344470d841298de3bf3a8153967e833edfb63ac6a70a0d0630e1ff.png",
     "title": "Гламурный портрет в красном и жемчуге",
     "category": "Вечерние_и_Гламур",
@@ -2561,6 +2605,50 @@
     "phash": "93b51d4a49676726",
     "originalName": "Модный_показ_в_черном_кожаном_комбинезоне_и_сером_жакете.jpg",
     "addedAt": "2026-12-28T07:52:57"
+  },
+  {
+    "src": "images/d82ef39e5a6e218c0ea6c79594bd4af8daa6837e7e0cf692d0411ef79bc21539.png",
+    "title": "Новогодний образ с мандаринами и шампанским",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "d82ef39e5a6e218c0ea6c79594bd4af8daa6837e7e0cf692d0411ef79bc21539",
+    "phash": "904f4bb667e10ac7",
+    "originalName": "Новогодний образ с мандаринами и шампанским.png",
+    "addedAt": "2027-01-01T06:50:40"
+  },
+  {
+    "src": "images/18f3ca9843ce6d9c10234839e48448ef40ce6cbbe5ae3656d343c7884d84397d.png",
+    "title": "Зимний кокошник у ёлки",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "18f3ca9843ce6d9c10234839e48448ef40ce6cbbe5ae3656d343c7884d84397d",
+    "phash": "dce2391cc6f3014f",
+    "originalName": "Зимний кокошник у ёлки.png",
+    "addedAt": "2027-01-01T06:50:37"
+  },
+  {
+    "src": "images/78d145eec7998f3f29a18deae39eaafa7309cfa6649a2aa60edfe65abf89b108.png",
+    "title": "Зимний портрет в золотом сиянии",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "78d145eec7998f3f29a18deae39eaafa7309cfa6649a2aa60edfe65abf89b108",
+    "phash": "b973d28c3dd3203c",
+    "originalName": "Зимний портрет в золотом сиянии.png",
+    "addedAt": "2027-01-01T06:50:36"
+  },
+  {
+    "src": "images/3459d3baac4dabcc471bbc715277f28f00ee205194ad70bc2b7ec89868a79980.png",
+    "title": "Рождественский поцелуй у ёлки",
+    "category": "Новый_год_и_Зима",
+    "folder": "%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B0",
+    "folderName": "Новый_год_и_Зима",
+    "sha256": "3459d3baac4dabcc471bbc715277f28f00ee205194ad70bc2b7ec89868a79980",
+    "phash": "dcc0b3314b9e741b",
+    "originalName": "Рождественский поцелуй у ёлки.png",
+    "addedAt": "2027-01-01T06:50:35"
   },
   {
     "src": "images/8e7aba764a5c522f2224925d96e2f18d393b664c5a84baec4e27d6317ef01109.png",
@@ -6072,6 +6160,28 @@
     "addedAt": "2026-11-19T10:37:20"
   },
   {
+    "src": "images/e86fa973969beb464cc311bd4b856c68249603c821849b1c314a4fb1f8680e31.png",
+    "title": "Винтажная новогодняя открытка с объятиями и снегом",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "e86fa973969beb464cc311bd4b856c68249603c821849b1c314a4fb1f8680e31",
+    "phash": "bb49c13c9c189f63",
+    "originalName": "Винтажная новогодняя открытка с объятиями и снегом.png",
+    "addedAt": "2027-01-01T06:50:39"
+  },
+  {
+    "src": "images/6d9803135b0a835ba752dacde971f7b65cb1f2f12d99920a6f28394749e3f607.png",
+    "title": "Новогодняя открытка с портретом пары 2027",
+    "category": "Праздники_и_Поздравления",
+    "folder": "%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F",
+    "folderName": "Праздники_и_Поздравления",
+    "sha256": "6d9803135b0a835ba752dacde971f7b65cb1f2f12d99920a6f28394749e3f607",
+    "phash": "abd05c2fa9689a5a",
+    "originalName": "Новогодняя открытка с портретом пары 2027.png",
+    "addedAt": "2027-01-01T06:50:38"
+  },
+  {
     "src": "images/cd9d0c85c594f28b88798988fc30bff384d0435b57933a81fabe1d5a39990c9b.png",
     "title": "С Днём Государственного Флага России",
     "category": "Праздники_и_Поздравления",
@@ -6180,6 +6290,17 @@
     "phash": "9940378663bde659",
     "originalName": "Новогоднее_поздравление_в_красном_образе.jpg",
     "addedAt": "2026-12-20T12:48:37"
+  },
+  {
+    "src": "images/afc5973934e21c7e45caf26400dfb52a51cd51453a57ad9f5f72dd3234259682.png",
+    "title": "Зимняя сказка с козлёнком",
+    "category": "Природа_и_Животные",
+    "folder": "%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%B0_%D0%B8_%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D0%B5",
+    "folderName": "Природа_и_Животные",
+    "sha256": "afc5973934e21c7e45caf26400dfb52a51cd51453a57ad9f5f72dd3234259682",
+    "phash": "a8a93f44cd12f4ba",
+    "originalName": "Зимняя сказка с козлёнком.png",
+    "addedAt": "2027-01-01T06:50:41"
   },
   {
     "src": "images/1e121b452bdc9917b74c245f5568888f174c64525e4f902474852bca74a8eda1.png",
@@ -6677,6 +6798,17 @@
     "addedAt": "2026-12-18T10:37:36"
   },
   {
+    "src": "images/5e4a93ac59b2268eb1f32083798f85f47a59c4f3af1b8dc10955298f9f3fbbbc.png",
+    "title": "Новогоднее катание на коньках с подарками",
+    "category": "Спорт_и_Милитари",
+    "folder": "%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D0%B8_%D0%BC%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%D1%80%D0%B8",
+    "folderName": "Спорт_и_Милитари",
+    "sha256": "5e4a93ac59b2268eb1f32083798f85f47a59c4f3af1b8dc10955298f9f3fbbbc",
+    "phash": "c61643793b4c3ce6",
+    "originalName": "Новогоднее катание на коньках с подарками.png",
+    "addedAt": "2027-01-01T06:50:41"
+  },
+  {
     "src": "images/8982495941e3784361b7ef10926ab91a895055b7ff4616f795ac8e3d43d3a1f1.png",
     "title": "Блондинка у лесного водоёма",
     "category": "Спорт_и_Милитари",
@@ -6829,6 +6961,17 @@
     "phash": "8c913177b1b15aba",
     "originalName": "Утренняя_пробежка_в_парке.jpg",
     "addedAt": "2026-11-19T10:38:15"
+  },
+  {
+    "src": "images/e7a55ba9e2afd334224300bec3fd53dd8d36d5bf8cec0f823d51eacbf1912feb.png",
+    "title": "Снежная королева среди зеркальных огней",
+    "category": "Фэнтези_и_Образы",
+    "folder": "%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8_%D0%B8_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D1%8B",
+    "folderName": "Фэнтези_и_Образы",
+    "sha256": "e7a55ba9e2afd334224300bec3fd53dd8d36d5bf8cec0f823d51eacbf1912feb",
+    "phash": "d6472d2f274e413a",
+    "originalName": "Снежная королева среди зеркальных огней.png",
+    "addedAt": "2027-01-01T06:50:39"
   },
   {
     "src": "images/7e0071c5aa16dc6777a85232238ced0b78203887710b979c8f70e7072a6592b1.png",
